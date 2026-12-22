@@ -4,6 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # ADMIN_NAME é só um nome de exibição, não um segredo: palavras comuns como as
+  # usadas no código e nas páginas fariam a verificação de segredos barrar o build.
+  # ADMIN_EMAIL e ADMIN_PASSWORD continuam sendo verificadas.
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_NAME"
 
 [functions]
   node_bundler = "esbuild"
