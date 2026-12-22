@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Controle de RDA</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <script src="api.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<div
+    id="loginScreen"
+    class="screen"
+>
+
+    <div class="login-card">
+
+        <div class="logo">
+            RDA
+        </div>
+
+
+        <h1>
+            Controle de RDA
+        </h1>
+
+
+        <p class="subtitle">
+            Relatório Diário de Atividades
+        </p>
+
+
+        <form id="loginForm">
+
+
+            <div class="input-group">
+
+                <label for="email">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="password">
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="loginButton"
+            >
+                ENTRAR
+            </button>
+
+
+        </form>
+
+
+        <div id="loginMessage"></div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     APLICAÇÃO
+========================================================= -->
+
+<div
+    id="appScreen"
+    class="screen hidden"
+>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                RDA
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Controle de RDA
+                </strong>
+
+                <small>
+                    Relatório Diário de Atividades
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="user-area">
+
+
+            <div class="user-info">
+
+                <strong id="userName"></strong>
+
+                <small id="userLicense"></small>
+
+            </div>
+
+
+            <a
+                id="adminButton"
+                href="admin.html"
+                class="admin-button hidden"
+            >
+                Administração
+            </a>
+
+
+            <button
+                id="logoutButton"
+                type="button"
+            >
+                Sair
+            </button>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <main class="dashboard">
+
+
+        <div class="page-header">
+
+
+            <div>
+
+                <h1>
+                    Relatórios Diários
+                </h1>
+
+                <p>
+                    Selecione um dia para visualizar ou enviar o RDA.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CALENDÁRIO
+        ================================================== -->
+
+        <section class="calendar-container">
+
+
+            <div class="calendar-header">
+
+
+                <button
+                    id="previousMonth"
+                    class="month-button"
+                    type="button"
+                >
+                    ←
+                </button>
+
+
+                <h2 id="currentMonth"></h2>
+
+
+                <button
+                    id="nextMonth"
+                    class="month-button"
+                    type="button"
+                >
+                    →
+                </button>
+
+
+            </div>
+
+
+
+            <button
+                id="todayButton"
+                class="today-button"
+                type="button"
+            >
+                Hoje
+            </button>
+
+
+
+            <div class="calendar-weekdays">
+
+                <div>DOM</div>
+                <div>SEG</div>
+                <div>TER</div>
+                <div>QUA</div>
+                <div>QUI</div>
+                <div>SEX</div>
+                <div>SÁB</div>
+                <div class="weekday-download"></div>
+
+            </div>
+
+
+
+            <div
+                id="calendar"
+                class="calendar"
+            >
+            </div>
+
+
+
+            <div class="calendar-legend">
+
+
+                <div class="legend-item">
+
+                    <span class="legend-dot sent"></span>
+
+                    RDA enviado
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-dot today"></span>
+
+                    Hoje
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             PAINEL DO DIA
+        ================================================== -->
+
+        <section
+            id="dayPanel"
+            class="day-panel hidden"
+        >
+
+
+            <div class="day-panel-header">
+
+
+                <div>
+
+                    <span class="panel-label">
+                        DATA SELECIONADA
+                    </span>
+
+                    <h2 id="selectedDate"></h2>
+
+                </div>
+
+
+                <button
+                    id="closeDayPanel"
+                    class="close-button"
+                    type="button"
+                >
+                    ×
+                </button>
+
+
+            </div>
+
+
+            <div id="dayContent"></div>
+
+
+        </section>
+
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     MODAL / CAIXA DE DIÁLOGO DO SISTEMA
+========================================================= -->
+
+<div
+    id="dialogOverlay"
+    class="dialog-overlay hidden"
+>
+
+    <div
+        id="dialogBox"
+        class="dialog-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogTitle"
+        aria-describedby="dialogMessage"
+    >
+
+        <div
+            id="dialogIcon"
+            class="dialog-icon"
+        >
+            !
+        </div>
+
+
+        <div class="dialog-content">
+
+            <h3 id="dialogTitle">
+                Atenção
+            </h3>
+
+
+            <p id="dialogMessage">
+                Mensagem
+            </p>
+
+        </div>
+
+
+        <div class="dialog-actions">
+
+            <button
+                id="dialogCancel"
+                type="button"
+                class="dialog-button dialog-cancel"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                id="dialogConfirm"
+                type="button"
+                class="dialog-button dialog-confirm"
+            >
+                Confirmar
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<script src="app.js"></script>
+
+
+</body>
+
+</html>

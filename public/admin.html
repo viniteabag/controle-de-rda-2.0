@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Administração — Controle de RDA</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <script src="api.js"></script>
+
+</head>
+
+
+<body>
+
+
+<div
+    id="loadingScreen"
+    class="screen loading-screen"
+>
+
+    <div class="loading-card">
+
+        <div class="logo">
+            RDA
+        </div>
+
+        <p>
+            Verificando acesso...
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<div
+    id="adminScreen"
+    class="screen hidden"
+>
+
+
+    <header class="topbar">
+
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                RDA
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Administração
+                </strong>
+
+                <small>
+                    Gerenciar usuários
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="user-area">
+
+
+            <div class="user-info">
+
+                <strong id="userName"></strong>
+
+                <small id="userLicense"></small>
+
+            </div>
+
+
+            <a
+                href="index.html"
+                class="back-button"
+            >
+                Calendário
+            </a>
+
+
+            <button
+                id="logoutButton"
+                type="button"
+            >
+                Sair
+            </button>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <main class="dashboard admin-page">
+
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Gerenciar usuários
+                </h1>
+
+                <p>
+                    Cadastre usuários e defina o tipo de licença.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="admin-form-card">
+
+
+            <h3>
+                Cadastrar novo usuário
+            </h3>
+
+
+            <form id="createUserForm">
+
+
+                <div class="form-grid">
+
+
+                    <div class="input-group">
+
+                        <label for="newUserName">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="newUserName"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+                        <label for="newUserEmail">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="newUserEmail"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+                        <label for="newUserPassword">
+                            Senha
+                        </label>
+
+                        <input
+                            type="password"
+                            id="newUserPassword"
+                            minlength="6"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+                        <label for="newUserLicense">
+                            Tipo de licença
+                        </label>
+
+                        <select
+                            id="newUserLicense"
+                            required
+                        >
+
+                            <option value="padrao">
+                                Padrão
+                            </option>
+
+                            <option value="administrador">
+                                Administrador
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    id="createUserButton"
+                    class="primary-button"
+                >
+                    CADASTRAR USUÁRIO
+                </button>
+
+
+            </form>
+
+
+            <div
+                id="createUserMessage"
+                class="admin-message"
+            ></div>
+
+
+        </div>
+
+
+
+        <div class="users-card">
+
+
+            <div class="users-card-header">
+
+                <div>
+
+                    <h3>
+                        Usuários cadastrados
+                    </h3>
+
+                    <p>
+                        Lista de usuários e respectivas licenças.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="refreshUsersButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Atualizar
+                </button>
+
+            </div>
+
+
+
+            <div
+                id="usersList"
+                class="users-list"
+            ></div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="admin.js"></script>
+
+
+</body>
+
+</html>
