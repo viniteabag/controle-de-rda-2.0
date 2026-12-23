@@ -1277,6 +1277,12 @@ function createCalendarDayElement(
     dayElement.className =
         "calendar-day";
 
+    dayElement.dataset.date = dateString;
+
+    if (dateString === selectedDay) {
+        dayElement.classList.add("is-selected");
+    }
+
     if (rda) {
 
         dayElement.classList.add(
@@ -1495,10 +1501,20 @@ function renderCalendar() {
 // ABRIR DIA
 // ============================================================
 
+// Data destacada no calendário
+let selectedDay = null;
+
+
 function openDay(
     dateString,
     rda
 ) {
+
+    selectedDay = dateString;
+
+    document.querySelectorAll(".calendar-day").forEach(element => {
+        element.classList.toggle("is-selected", element.dataset.date === dateString);
+    });
 
     if (
         !dayPanel ||
@@ -1638,11 +1654,6 @@ function openDay(
 
         `;
     }
-
-    dayPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
 }
 
 
@@ -2784,3 +2795,12 @@ document.addEventListener("visibilitychange", () => {
 createModalStyles();
 
 checkSession();
+
+// Fechar a janela do dia: clique fora ou tecla Esc
+document.getElementById("dayBackdrop").addEventListener("click", () => dayPanel.classList.add("hidden"));
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !operationInProgress) {
+        dayPanel.classList.add("hidden");
+    }
+});

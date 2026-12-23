@@ -728,7 +728,16 @@ button {
 ============================================================ */
 
 .day-panel {
-    margin-top: 25px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+
+    width: min(520px, calc(100% - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
 
     padding: 25px;
 
@@ -736,6 +745,18 @@ button {
 
     border: 1px solid #263340;
     border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.day-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.day-panel.hidden + .day-backdrop {
+    display: none;
 }
 
 .day-panel-header {
@@ -1578,4 +1599,38 @@ button {
         font-size: 8px;
     }
 
+}
+
+/* BAIXAR POR PERÍODO */
+.period-download {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.period-download input {
+    padding: 6px 8px;
+    border: 1px solid #1d9bf0;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.period-download .today-button {
+    margin: 0;
+}
+
+
+/* DATA SELECIONADA */
+.calendar-day.is-selected,
+.calendar-day.is-selected:hover {
+    border-color: #f5b942;
+    outline: 3px solid #f5b942;
+    box-shadow: 0 0 18px rgba(245, 185, 66, 0.55);
+}
+
+.calendar-day.is-selected .day-number {
+    color: #f5b942;
 }
